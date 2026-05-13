@@ -1,9 +1,14 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class  RecorridoInOrder {
+public class Ejercicio4_Recorridos {
     public static void inOrderAux(Nodo nodo, List<Integer> resultado) {
         // TODO: Implementa tu lógica de recorrido aquí
+        if (nodo == null)
+            return;
+        inOrderAux(nodo.izquierdo, resultado); // Visitar subárbol izquierdo
+        resultado.add(nodo.valor); // Visitar nodo actual
+        inOrderAux(nodo.derecho, resultado); // Visitar subárbol derecho
     }
 
     public static List<Integer> recorridoInOrder(Nodo raiz) {
@@ -13,11 +18,11 @@ public class  RecorridoInOrder {
     }
 
     public static void main(String[] args) {
-        //        4
-        //      /   \
-        //     2     6
-        //    / \   / \
-        //   1   3 5   7
+        // 4
+        // / \
+        // 2 6
+        // / \ / \
+        // 1 3 5 7
         Nodo raiz = new Nodo(4);
         raiz.izquierdo = new Nodo(2);
         raiz.derecho = new Nodo(6);

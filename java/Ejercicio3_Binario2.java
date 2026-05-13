@@ -1,19 +1,23 @@
 public class Ejercicio3_Binario2 {
     public static int calcularAltura(Nodo raiz) {
         // TODO: Implementa tu lógica aquí
-        return 0;
+        if (raiz == null)
+            return 0;
+        int altIzq = calcularAltura(raiz.izquierdo);
+        int altDer = calcularAltura(raiz.derecho);
+        return 1 + Math.max(altIzq, altDer);
     }
 
     public static void main(String[] args) {
-        //        1
-        //         \
-        //          2
-        //         /
-        //        3
+        // 1
+        // \
+        // 2
+        // /
+        // 3
         Nodo raiz = new Nodo(1);
         raiz.derecho = new Nodo(2);
         raiz.derecho.izquierdo = new Nodo(3);
-        
+
         System.out.println("--- Prueba Ejercicio 3 ---");
         System.out.println("Altura esperada: 3");
         System.out.println("Altura calculada: " + calcularAltura(raiz));

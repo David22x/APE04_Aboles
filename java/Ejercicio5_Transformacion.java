@@ -21,7 +21,8 @@ public class Ejercicio5_Transformacion {
 
         System.out.println("--- Prueba Ejercicio 5 ---");
         System.out.println("Antes de invertir:");
-        System.out.println("Hijo Izq: " + raiz.izquierdo.valor + " | Hijo Der: " + raiz.derecho.valor);
+        System.out.println("Hijo Izq: " + raiz.izquierdo.valor
+                + " | Hijo Der: " + raiz.derecho.valor);
 
         invertir(raiz);
 

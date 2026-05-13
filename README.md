@@ -1,30 +1,261 @@
 # Práctica de Estructuras de Datos: Árboles
 
-El objetivo de este repositorio es proporcionarles un entorno práctico donde puedan aplicar los conceptos teóricos vistos en clase relacionados con árboles N-arios, árboles binarios, recorridos y transformaciones.
+---
 
-## Objetivos de Aprendizaje
+# Descripción
 
-Al completar estos ejercicios, serán capaces de:
-1. Comprender y manipular la estructura básica de nodos con múltiples hijos y nodos binarios.
-2. Implementar la lógica de inserción en un Árbol Binario de Búsqueda (BST).
-3. Utilizar la recursividad para calcular métricas estructurales, como la profundidad máxima.
-4. Extraer datos mediante recorridos estándar (In-Order).
-5. Modificar la estructura subyacente de los punteros para transformar un árbol.
+Repositorio práctico enfocado en la implementación de algoritmos sobre árboles utilizando:
 
-## Estructura del Repositorio
+- C++
+- Java
 
-El repositorio contiene 5 ejercicios, cada uno debe ser hecho en c++ y java
+Temas trabajados:
 
-1. Ejercicio 1: Árboles Básicos (Conteo de nodos en árboles N-arios).
-2. Ejercicio 2: Árbol Binario (Inserción en BST).
-3. Ejercicio 3: Árbol Binario (Cálculo de profundidad máxima).
-4. Ejercicio 4: Recorridos (Implementación de In-Order).
-5. Ejercicio 5: Transformación (Inversión o árbol espejo).
+- Árboles N-arios
+- Árboles Binarios
+- BST (Binary Search Tree)
+- Recorridos
+- Árbol espejo
+- Recursividad
 
-## Instrucciones para el Desarrollo
+---
 
-1. Dentro de cada archivo encontrarán la estructura básica de las clases (o structs) y la definición de un método específico que deben completar. 
-2. Localicen el comentario `TODO: Implementa tu lógica aquí`. Esa es la única sección del código que necesitan modificar.
-3. No es necesario modificar el método `main`. Este método ya contiene la construcción de un árbol de prueba y las impresiones necesarias para validar que su algoritmo funciona correctamente.
-4. Su objetivo es lograr que, al ejecutar el código, los resultados calculados coincidan con los resultados esperados impresos en la consola.
+# Objetivos
 
+✅ Comprender estructuras de árboles.  
+✅ Implementar inserción en BST.  
+✅ Aplicar recursividad en árboles.  
+✅ Realizar recorridos In-Order.  
+✅ Transformar árboles mediante inversión.
+
+---
+
+# Conceptos Básicos
+
+## Árbol Binario
+
+Cada nodo puede tener máximo dos hijos:
+
+- Izquierdo
+- Derecho
+
+---
+
+## BST (Binary Search Tree)
+
+Reglas principales:
+
+- Menores → izquierda
+- Mayores → derecha
+
+---
+
+## Recursividad
+
+La mayoría de algoritmos sobre árboles utilizan recursión.
+
+```cpp
+if(nodo == nullptr)
+```
+
+---
+
+# Estructura del Repositorio
+
+```bash
+APE03_Aboles/
+│
+├── Ejercicio1/
+├── Ejercicio2/
+├── Ejercicio3/
+├── Ejercicio4/
+├── Ejercicio5/
+└── README.md
+```
+
+---
+
+# Ejercicios
+
+| Ejercicio | Tema               |
+| --------- | ------------------ |
+| 1️⃣        | Conteo de nodos    |
+| 2️⃣        | Inserción en BST   |
+| 3️⃣        | Altura máxima      |
+| 4️⃣        | Recorrido In-Order |
+| 5️⃣        | Árbol espejo       |
+
+---
+
+# Ejercicio 1 — Conteo de nodos
+
+## Árbol utilizado
+
+```text
+        1
+     /  |  \
+    2   3   4
+   / \
+  5   6
+```
+
+## Evidencia
+
+C++
+
+<p align="center">
+  <img src="![alt text](image.png)" width="700">
+   <img src="![alt text](image-1.png)" width="700">
+</p>
+
+Java
+
+<p align="center">
+  <img src="![alt text](image-2.png)" width="700">
+  <img src="![alt text](image-3.png)" width="700">
+</p>
+
+---
+
+# Ejercicio 2 — Inserción en BST
+
+```text
+        10
+       /  \
+      5    15
+     /
+    3
+```
+
+## Evidencia
+
+C++
+
+<p align="center">
+  <img src="![alt text](image-4.png)" width="700">
+   <img src="![alt text](image-5.png)" width="700">
+</p>
+
+Java
+
+<p align="center">
+  <img src="![alt text](image-6.png)" width="700">
+  <img src="![alt text](image-7.png)" width="700">
+</p>
+---
+
+# Ejercicio 3 — Altura máxima
+
+```text
+    1
+     \
+      2
+     /
+    3
+```
+
+## Fórmula
+
+```text
+altura = 1 + max(izq, der)
+```
+
+## Evidencia
+
+C++
+
+<p align="center">
+  <img src="![alt text](image-8.png)" width="700">
+   <img src="![alt text](image-9.png)" width="700">
+</p>
+
+Java
+
+<p align="center">
+  <img src="![alt text](image-10.png)" width="700">
+</p>
+---
+
+# Ejercicio 4 — Recorrido In-Order
+
+```text
+        4
+      /   \
+     2     6
+    / \   / \
+   1  3  5   7
+```
+
+## Resultado esperado
+
+```text
+1 2 3 4 5 6 7
+```
+
+## Evidencia
+
+C++
+
+<p align="center">
+  <img src="![alt text](image-11.png)" width="700">
+   <img src="![alt text](image-12.png)" width="700">
+</p>
+
+Java
+
+<p align="center">
+  <img src="![alt text](image-13.png)" width="700">
+  <img src="![alt text](image-14.png)" width="700">
+</p>
+---
+
+# Ejercicio 5 — Árbol espejo
+
+## Antes
+
+```text
+      1
+     / \
+    2   3
+```
+
+## Después
+
+```text
+      1
+     / \
+    3   2
+```
+
+## Evidencia
+
+C++
+
+<p align="center">
+  <img src="![alt text](image.png)" width="700">
+   <img src="![alt text](image-1.png)" width="700">
+</p>
+
+Java
+
+<p align="center">
+  <img src="images/ejercicio1.png" width="700">
+  <img src="images/ejercicio1.png" width="700">
+</p>
+---
+
+# Resultados
+
+✅ Implementación de algoritmos recursivos.  
+✅ Aplicación de BST y recorridos.  
+✅ Comprensión de transformaciones estructurales.
+
+---
+
+# Autor
+
+## David Mathias Cuenca Arevalo
+
+Universidad Técnica de Ambato
+
+---

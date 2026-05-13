@@ -2,27 +2,37 @@
 #include <vector>
 using namespace std;
 
-struct NodoN {
+struct NodoN
+{
     int valor;
-    vector<NodoN*> hijos;
+    vector<NodoN *> hijos;
     NodoN(int v) : valor(v) {}
 };
 
-int contarNodos(NodoN* raiz) {
+int contarNodos(NodoN *raiz)
+{
     // TODO: Implementa tu lógica aquí
-    return 0;
+    if (raiz == nullptr)
+        return 0;
+    int total = 1; // Contar el nodo actual
+    for (NodoN *hijo : raiz->hijos)
+    {
+        total += contarNodos(hijo); // Sumar recursivamente los hijos
+    }
+    return total;
 }
 
-int main() {
+int main()
+{
     // Construimos el árbol
-    NodoN* n5 = new NodoN(5);
-    NodoN* n6 = new NodoN(6);
-    NodoN* n2 = new NodoN(2);
+    NodoN *n5 = new NodoN(5);
+    NodoN *n6 = new NodoN(6);
+    NodoN *n2 = new NodoN(2);
     n2->hijos.push_back(n5);
     n2->hijos.push_back(n6);
-    NodoN* n3 = new NodoN(3);
-    NodoN* n4 = new NodoN(4);
-    NodoN* raiz = new NodoN(1);
+    NodoN *n3 = new NodoN(3);
+    NodoN *n4 = new NodoN(4);
+    NodoN *raiz = new NodoN(1);
     raiz->hijos.push_back(n2);
     raiz->hijos.push_back(n3);
     raiz->hijos.push_back(n4);
@@ -30,6 +40,6 @@ int main() {
     cout << "--- Prueba Ejercicio 1 ---" << endl;
     cout << "Nodos esperados: 6" << endl;
     cout << "Nodos calculados: " << contarNodos(raiz) << endl;
-    
+
     return 0;
 }
